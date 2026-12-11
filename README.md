@@ -1,53 +1,166 @@
 # OrbitPulse — Web Observability Studio
 
-A **standalone local** Python monitoring application with an original navy/teal/white operations dashboard. Project 2: Website Uptime and Performance Monitor.
+**Website Uptime and Performance Monitor | Micro-Project**
 
-## Windows quick start
+![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
+![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite)
+![Frontend](https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-00897B)
+![Status](https://img.shields.io/badge/Public%20demo-Deployment%20pending-orange)
 
-1. Install Python 3.9 or later (tested with Python 3.x), and make it available from the command line.
-2. Extract the ZIP so that `server.py`, `index.html`, `styles.css`, and `script.js` are in the same folder.
-3. Double-click `START_WINDOWS.bat` **or** run `python server.py` in that folder.
-4. In a browser, manually enter **http://127.0.0.1:8772/**. **Do not add a trailing `?`**.
-5. Keep the command window open while monitoring. Stop with Ctrl+C.
+OrbitPulse is a lightweight website monitoring application that records availability, HTTP status codes, response times and certificate information. It transforms real monitoring observations into a responsive navy-and-teal dashboard with historical analysis, performance comparisons and downloadable reports.
 
-There is no external package to install; Python's standard library is sufficient. The database `orbitpulse.sqlite3` is created on first run. Don't upload database files to public repositories.
+## Live demo
 
-## Features
+**Hosted demo status: deployment pending.** No public demo URL has been issued yet. Once deployed, the verified HTTPS link will be added here.
 
-- 12 default monitored websites; add, pause, resume or remove sites.
-- Concurrent automatic HTTP health checks every 5 minutes by default; manual scan button.
-- HTTP status, average response time, P95 latency, observed uptime, website score.
-- Domain IPv4 lookup, HTTPS certificate remaining days, unusual-latency detection.
-- Latest 7-day hourly latency heatmap, performance ranking, incident journal, signal feed.
-- Configurable check interval (30–3600 seconds) and slow threshold (100–30000ms).
-- Persistent SQLite database, downloadable seven-day CSV and JSON reports.
-- Responsive sidebar dashboard, search and status filters, HTTP API.
+- **Local live demo:** `http://127.0.0.1:8772/` (requires the Python server running on your own computer).
+- **Public hosted demo:** a separate read-only entry point, `demo_server.py`, is ready for deployment. It collects actual network measurements while the server runs; it does not generate fake sample data. Visitors can view the dashboard, filter sites and export reports. Editing targets, changing settings and requesting manual scans are disabled online.
+- **Source code:** [GitHub repository](https://github.com/Dwarakanathan12/OrbitPulse)
 
-## Monitoring interpretation
+### Run the full application locally
 
-HTTP 200–399 means reachable. Redirects are **not followed** (to avoid internal-network scans); redirects count as reachable. Network/server failures are recorded. Some public websites block automated requests, so 403 doesn't necessarily indicate a website outage. A sample indicates what this laptop observed, not global availability. Uptime is the percentage of healthy checks within seven days; incident start/end are observed check times, not exact outage durations. Mean response time includes the time until response headers, not full web-page download. Certificate checks are separate from the website request, and certificate errors or missing values don't imply expiry.
+Requires Python 3.9 or newer and an internet connection. No third-party Python packages are required.
 
-The reliability score is 85% uptime plus up to 15 points based on average latency vs. configured threshold. P95 uses the nearest-rank method. Unusual latency is flagged after at least five earlier successful checks, if the response exceeds the preceding 30 successful responses' mean + max(150ms, 3 standard deviations). No trained ML model is used. The heatmap uses the viewer's local browser timezone.
+1. Download this repository using **Code → Download ZIP** and extract it, or clone:
 
-Data are only collected while the app runs, and a full 7-day dataset requires continuous operation. A local SQLite database is excluded from Git by `.gitignore`. **Do not use monitoring of sites without appropriate permission**, and do not make this local server publicly accessible without security review.
+   ```bash
+   git clone https://github.com/Dwarakanathan12/OrbitPulse.git
+   cd OrbitPulse
+   ```
 
-## Files
+2. From the folder containing `server.py`, run:
 
-- `server.py`: Python backend, monitoring worker, SQLite, API.
-- `index.html`: dashboard markup.
-- `styles.css`: original responsive styling.
-- `script.js`: frontend logic, graphs and API integration.
-- `START_WINDOWS.bat`: launcher for Windows.
-- `tests/test_app.py`: offline unit/API tests (run `python -m unittest discover -s tests -v`).
-- `.gitignore`: excludes local databases and caches.
+   ```bash
+   python server.py
+   ```
 
-## Endpoints
+   Windows users can also double-click `START_WINDOWS.bat`.
+3. Open `http://127.0.0.1:8772/` in a browser.
+4. Click **Run check** and allow the initial checks to complete. Keep the terminal open to collect observations. Press Ctrl+C to stop.
 
-- `GET /api/overview` — current snapshot and seven-day recorded checks.
-- `POST /api/scan` — request a new scan (queued).
-- `POST /api/site` — add `{name,url}`.
-- `POST /api/site/delete` and `POST /api/site/toggle` — `{id}`.
-- `POST /api/settings` — `{interval,slow_ms}`.
-- `GET /api/export.csv` and `/api/export.json` — downloads.
+### Deploy the read-only public demo on Render
 
-Default port: **8772**, distinct from NexusGuard (8768), SiteScope (8766), and other earlier projects.
+1. Sign in at [Render Dashboard](https://dashboard.render.com/) and create a **Web Service**.
+2. Connect the `Dwarakanathan12/OrbitPulse` repository, branch `main`.
+3. Use the following configuration:
+
+   | Setting | Value |
+   | --- | --- |
+   | Runtime | Python |
+   | Build command | `python -m compileall -q server.py demo_server.py` |
+   | Start command | `python demo_server.py` |
+   | Environment variable | `DEMO_HOST=0.0.0.0` |
+   | Port | Render supplies `PORT` automatically |
+   | Health check path | `/healthz` |
+
+4. Select a suitable instance plan (Free if available), deploy, and open the assigned HTTPS address.
+5. Verify that the dashboard and `/healthz` load, then replace the deployment-pending text in this README with the real URL.
+
+Do not deploy `server.py` directly to the public internet. It is the local interactive application, not a production-hardened multi-user service.
+
+**Hosting limitations:** The demo uses an isolated temporary SQLite database; history resets on restart or redeploy. Free Render services can sleep after 15 minutes without incoming traffic, so they cannot guarantee continuous monitoring or a complete seven-day dataset. Keep the original local application running for genuine assignment data, or use a suitable always-on service with persistent storage after security review. See [Render free service limits](https://render.com/docs/free). Monitor only websites you have appropriate permission to check.
+
+## Key features
+
+| Feature | Description |
+| --- | --- |
+| Live monitoring | Concurrent HTTP/HTTPS checks of 12 default websites |
+| Availability | Observed uptime and latest HTTP status |
+| Performance | Average response time, P95 latency and ranking |
+| Network information | IPv4 lookup and HTTPS certificate expiry |
+| Anomaly detection | Statistical identification of unusually slow responses |
+| Incident journal | Detected failures and recovery observations |
+| Analytics | Seven-day hourly response-time heatmap |
+| Site management | Add, pause, resume and remove targets (local version) |
+| Settings | Check interval and slow-response threshold (local version) |
+| Exports | Seven-day CSV and JSON reports |
+
+## System architecture
+
+```mermaid
+flowchart LR
+    A[Public websites] <-->|HTTP / HTTPS| B[Python monitoring worker]
+    B --> C[(SQLite database)]
+    C --> D[Analytics and HTTP API]
+    D --> E[HTML / CSS / JavaScript dashboard]
+    D --> F[CSV and JSON reports]
+```
+
+The monitoring worker checks enabled websites every five minutes by default. The dashboard periodically retrieves the latest data through an HTTP API and calculates visual summaries. The public demonstration uses the same worker and analytics, but disallows visitor mutations.
+
+## Dataset
+
+OrbitPulse uses a **self-generated real-time website performance monitoring dataset**, not a downloaded Kaggle dataset.
+
+| Field | Meaning |
+| --- | --- |
+| site_id | Monitored website identifier |
+| checked_at | Observation time (Unix timestamp) |
+| http_code | HTTP response code |
+| latency_ms | Time until response headers, in milliseconds |
+| healthy | Successful check indicator |
+| ip | Resolved IPv4 address |
+| tls_days | Remaining certificate validity in days, if available |
+| error | Request failure information |
+| unusual | Unusual latency flag |
+
+The local database `orbitpulse.sqlite3` is created automatically and excluded from Git. Data collection happens only while the monitor runs. At 12 sites and five-minute intervals, approximately 24,192 observations are possible over seven uninterrupted days, excluding scan overhead and interruptions.
+
+## How to demonstrate to faculty
+
+1. Open the dashboard and explain the total, healthy and failing website counters.
+2. Show monitored websites, HTTP status, uptime, average and P95 response time.
+3. Explain the hourly heatmap, performance leaders, incident journal and signal feed.
+4. Download CSV or JSON to demonstrate the collected dataset.
+5. In the local version, demonstrate adding an authorized website, pausing/resuming a target and adjusting the monitoring interval.
+
+## Technology stack
+
+- **Backend:** Python standard library (`http.server`, `urllib.request`, `concurrent.futures`, `socket`, `ssl`)
+- **Frontend:** HTML5, CSS3, JavaScript
+- **Database:** SQLite
+- **Analytics:** Python statistics, P95 percentile and custom reliability scoring
+- **Deployment:** local Windows launcher; separate read-only hosted demo entry point
+
+## Project structure
+
+```text
+OrbitPulse/
+├── server.py          # Full local monitoring application
+├── demo_server.py     # Read-only hosted demo
+├── index.html         # Dashboard layout
+├── styles.css         # Responsive styling
+├── script.js          # Dashboard API and visualizations
+├── START_WINDOWS.bat  # Windows launcher
+├── tests/test_app.py  # Offline tests
+├── README.md
+└── .gitignore
+```
+
+## Testing
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+To smoke-test the demo locally, stop the full application first, run `python demo_server.py`, open `http://127.0.0.1:8772/`, and check `/healthz`. The public demo should reject all POST requests with HTTP 403.
+
+## Monitoring interpretation and limitations
+
+- HTTP 200–399 counts as reachable. Redirects are not followed; HTTP 403 may indicate automated-request blocking rather than a global outage.
+- Observed uptime is successful checks divided by total checks over the latest seven days, not guaranteed global availability.
+- Latency measures time to response headers, not full page rendering. Incident times are observed check times.
+- Missing certificate information does not imply expiry. TLS checks are separate.
+- P95 uses the nearest-rank method. Reliability score combines 85% uptime and up to 15 points for latency.
+- An anomaly requires five prior successful samples and latency above the preceding 30-successful-check mean plus the greater of 150 ms or three standard deviations. This is statistical detection, not trained AI.
+- The public demo is educational and read-only, not a production monitoring service.
+
+## Future scope
+
+Persistent cloud storage, authenticated multi-user access, email alerts, regional monitoring and advanced predictive analytics.
+
+## Academic project
+
+**Topic:** Website Uptime and Performance Monitor  
+**Department:** Information Technology, Alliance School of Advanced Computing  
+**Institution:** Alliance University, Bengaluru
