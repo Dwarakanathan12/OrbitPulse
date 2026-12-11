@@ -5,21 +5,22 @@
 ![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
 ![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite)
 ![Frontend](https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-00897B)
-![Status](https://img.shields.io/badge/Public%20demo-Deployment%20pending-orange)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20OrbitPulse-00897B?style=for-the-badge&logo=render)](https://orbitpulse-demo.onrender.com)
 
 OrbitPulse is a lightweight website monitoring application that records availability, HTTP status codes, response times and certificate information. It transforms real monitoring observations into a responsive navy-and-teal dashboard with historical analysis, performance comparisons and downloadable reports.
 
 ## Live demo
 
-**Hosted demo status: ready for deployment; public URL not yet issued.**
+**[Open OrbitPulse — Website Uptime and Performance Monitor](https://orbitpulse-demo.onrender.com)**
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Dwarakanathan12/OrbitPulse)
+[![Open Live Demo](https://img.shields.io/badge/Open-Live%20Demo-00897B?style=for-the-badge&logo=render)](https://orbitpulse-demo.onrender.com)
 
-The button uses the included `render.yaml` Blueprint to preconfigure a free read-only Python web service. Sign in to Render, review the plan, and approve creation. After the service reports a successful deployment, open its assigned HTTPS URL and add that verified link here. A Render account and approval are required; clicking the button is not the live demo itself.
+- **Hosted demo:** [https://orbitpulse-demo.onrender.com](https://orbitpulse-demo.onrender.com) — open directly in your browser; no Python installation required. The hosted service is designed to be read-only, with automatic monitoring, analytics, filters and report exports. Its availability depends on Render; the first request may take longer if the service is asleep.
+- **Health check:** [Service status](https://orbitpulse-demo.onrender.com/healthz).
+- **Full local version:** `http://127.0.0.1:8772/` after starting `python server.py`. Use this version to add, pause or remove targets, run manual scans and change preferences.
+- **Source code:** [GitHub repository](https://github.com/Dwarakanathan12/OrbitPulse).
 
-- **Local live demo:** `http://127.0.0.1:8772/` (requires the Python server running on your own computer).
-- **Public hosted demo:** a separate read-only entry point, `demo_server.py`, is ready for deployment. It collects actual network measurements while the server runs; it does not generate fake sample data. Visitors can view the dashboard, filter sites and export reports. Editing targets, changing settings and requesting manual scans are disabled online.
-- **Source code:** [GitHub repository](https://github.com/Dwarakanathan12/OrbitPulse)
+The hosted URL was supplied by the project owner; independent runtime verification is pending. Monitoring results are collected while the service runs and are not a guaranteed continuous seven-day dataset.
 
 ### Run the full application locally
 
@@ -44,7 +45,11 @@ Requires Python 3.9 or newer and an internet connection. No third-party Python p
 
 ### Deploy the read-only public demo on Render
 
-Use the **Deploy to Render** button above for the preconfigured Blueprint. If you prefer manual setup, follow these steps:
+To create your own separate instance, use the included Blueprint:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Dwarakanathan12/OrbitPulse)
+
+If you prefer manual setup, follow these steps:
 
 1. Sign in at [Render Dashboard](https://dashboard.render.com/) and create a **Web Service**.
 2. Connect the `Dwarakanathan12/OrbitPulse` repository, branch `main`.
@@ -60,7 +65,7 @@ Use the **Deploy to Render** button above for the preconfigured Blueprint. If yo
    | Health check path | `/healthz` |
 
 4. Select a suitable instance plan (Free if available), deploy, and open the assigned HTTPS address.
-5. Verify that the dashboard and `/healthz` load, then replace the deployment-pending text in this README with the real URL.
+5. Verify that the dashboard and `/healthz` load at your own service's assigned URL.
 
 Do not deploy `server.py` directly to the public internet. It is the local interactive application, not a production-hardened multi-user service.
 
