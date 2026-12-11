@@ -11,7 +11,11 @@ OrbitPulse is a lightweight website monitoring application that records availabi
 
 ## Live demo
 
-**Hosted demo status: deployment pending.** No public demo URL has been issued yet. Once deployed, the verified HTTPS link will be added here.
+**Hosted demo status: ready for deployment; public URL not yet issued.**
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Dwarakanathan12/OrbitPulse)
+
+The button uses the included `render.yaml` Blueprint to preconfigure a free read-only Python web service. Sign in to Render, review the plan, and approve creation. After the service reports a successful deployment, open its assigned HTTPS URL and add that verified link here. A Render account and approval are required; clicking the button is not the live demo itself.
 
 - **Local live demo:** `http://127.0.0.1:8772/` (requires the Python server running on your own computer).
 - **Public hosted demo:** a separate read-only entry point, `demo_server.py`, is ready for deployment. It collects actual network measurements while the server runs; it does not generate fake sample data. Visitors can view the dashboard, filter sites and export reports. Editing targets, changing settings and requesting manual scans are disabled online.
@@ -39,6 +43,8 @@ Requires Python 3.9 or newer and an internet connection. No third-party Python p
 4. Click **Run check** and allow the initial checks to complete. Keep the terminal open to collect observations. Press Ctrl+C to stop.
 
 ### Deploy the read-only public demo on Render
+
+Use the **Deploy to Render** button above for the preconfigured Blueprint. If you prefer manual setup, follow these steps:
 
 1. Sign in at [Render Dashboard](https://dashboard.render.com/) and create a **Web Service**.
 2. Connect the `Dwarakanathan12/OrbitPulse` repository, branch `main`.
@@ -128,6 +134,7 @@ The local database `orbitpulse.sqlite3` is created automatically and excluded fr
 OrbitPulse/
 ├── server.py          # Full local monitoring application
 ├── demo_server.py     # Read-only hosted demo
+├── render.yaml        # Render deployment Blueprint
 ├── index.html         # Dashboard layout
 ├── styles.css         # Responsive styling
 ├── script.js          # Dashboard API and visualizations

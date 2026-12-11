@@ -240,7 +240,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == '/api/export.csv':
             s = io.StringIO()
             columns = ['site_id', 'checked_at', 'http_code', 'latency_ms', 'healthy', 'ip', 'tls_days', 'error', 'unusual']
-            writer = csv.DictWriter(s, fieldnames=columns)
+            writer = csv.DictWriter(s, fieldnames=columns, extrasaction='ignore')
             writer.writeheader()
             writer.writerows(state()['checks'])
             return self.respond(s.getvalue().encode('utf-8'), mime='text/csv; charset=utf-8', filename='orbitpulse-history.csv')

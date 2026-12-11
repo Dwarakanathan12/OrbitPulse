@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: orbitpulse-demo
+    runtime: python
+    plan: free
+    buildCommand: python -m compileall -q server.py demo_server.py
+    startCommand: python demo_server.py
+    healthCheckPath: /healthz
+    autoDeployTrigger: off
+    envVars:
+      - key: DEMO_HOST
+        value: 0.0.0.0
